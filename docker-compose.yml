@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    command: ["--dev", "--bind", "0.0.0.0"]  # Add --bind 0.0.0.0
+    ports:
+      - "7880:7880"    # WebSocket signaling port
+      - "7881:7881"    # HTTP API port
+      - "7882:7882"    # TURN server port
+      - "50000-50100:50000-50100/udp"  # RTP/UDP media ports
+    #environment:
+    #  - LIVEKIT_CONFIG=/etc/livekit.yaml
+    #volumes:
+    #  - ./livekit.yaml:/etc/livekit.yaml
+    restart: unless-stopped
+    networks:
+      - livekit-net
+
+networks:
+  livekit-net:
+    driver: bridge

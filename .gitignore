@@ -1,0 +1,7 @@
+# Model files
+*.onnx
+*.onnx.json
+# System files
+*.DS_Store
+# Audio files
+*.wav
